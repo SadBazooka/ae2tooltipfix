@@ -1,0 +1,13 @@
+# Gradle
+.gradle/
+build/
+build-log.txt
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# ModDevGradle runs
+runs/
+run/

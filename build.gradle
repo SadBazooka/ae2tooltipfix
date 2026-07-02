@@ -1,0 +1,48 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version "${moddev_version}"
+}
+
+version = mod_version
+group = mod_group
+
+base {
+    archivesName = mod_id
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+repositories {
+    mavenCentral()
+}
+
+neoForge {
+    version = neoforge_version
+
+    // Registers the mixin config so it loads in the dev runs and is packed into the jar's mods.toml.
+    // (The mods.toml already declares [[mixins]] config="ae2tooltipfix.mixins.json".)
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    // MixinExtras (@WrapOperation / Operation) ships bundled with NeoForge 21.1, so the imports
+    // resolve via the neoForge dependency above. If your toolchain does NOT expose it at compile
+    // time, uncomment the line below:
+    // compileOnly 'io.github.llamalad7:mixinextras-common:0.4.1'
+}

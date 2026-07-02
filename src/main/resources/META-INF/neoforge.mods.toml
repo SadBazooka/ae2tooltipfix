@@ -1,0 +1,44 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "ae2tooltipfix"
+version = "1.0.0"
+displayName = "AE2 Tooltip Fix"
+authors = "SadBazooka"
+# Runs on both sides: the client fixes its own tooltip rendering, the server fixes the server-data
+# registration that feeds the "Stored: X AE" line. displayTest IGNORE_ALL_VERSION means it never
+# enforces that the other end also has the mod — a server with it won't reject clients without it,
+# and a client with it can still join servers that lack it. So it never forces anyone else to install.
+displayTest = "IGNORE_ALL_VERSION"
+description = '''
+Client-side fix for AE2's Jade/igtooltip data providers. When another mod (e.g. ModularBees) registers
+its own AE2-derived block entity as a tooltip base class, AE2 registers the same provider IDs
+(ae2:power_storage / ae2:grid_node / ae2:debug) twice — once for AEBaseBlockEntity and again for the
+subclass. Each client then keeps one nondeterministically per launch, which is why the "Stored: X AE"
+energy line intermittently disappears for some players and not others. This mod filters out any
+base-class entry already covered by an ancestor entry, so each provider ID is registered once.
+
+Install only on the client(s) that see the problem — the server and unaffected players need nothing.
+'''
+
+# Mixin config (NeoForge reads mixin configs from mods.toml, not the jar manifest).
+[[mixins]]
+config = "ae2tooltipfix.mixins.json"
+
+# Requires NeoForge.
+[[dependencies.ae2tooltipfix]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+# Requires AE2 (the mixin targets its classes). Load AFTER AE2 so it is present.
+[[dependencies.ae2tooltipfix]]
+modId = "ae2"
+type = "required"
+versionRange = "[19.2,)"
+ordering = "AFTER"
+side = "BOTH"

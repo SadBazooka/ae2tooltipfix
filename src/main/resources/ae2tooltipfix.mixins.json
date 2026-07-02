@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.sadbazooka.ae2tooltipfix.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BaseClassRegistrationImplMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
